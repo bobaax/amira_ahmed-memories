@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ahmed & Amira - Moments</title>
+<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+
+
+
+<!-- MUSIC -->
+<div id="music-bar" onclick="toggleMusic()">
+  <span id="music-icon"><i class="fas fa-music"></i></span>
+  <span id="music-label">زي م انت - pause</span>
+</div>
+<audio id="bgMusic" loop>
+  <source src="Albumaty.Com_amrw_dyab_nghmt_zy_ma_anty.mp3" type="audio/mpeg">
+</audio>
+
+<!-- ══════════════ PAGE: LOCK ══════════════ -->
+<div id="page-lock" class="page active">
+  <div class="lock-petals" id="petalsContainer"></div>
+  <div class="lock-card">
+    <span class="lock-envelope"><i class="fas fa-envelope-heart"></i></span>
+    <h1 class="lock-title">أحمد <i class="fas fa-heart" style="color:#e74c6f;"></i> أميرة</h1>
+    <p class="lock-sub">هديّة من القلب.. محتاج كلمة السر عشان تفتحيها <i class="fas fa-lock"></i></p>
+    <div class="lock-input-wrap">
+      <input type="password" id="passwordInput" placeholder="✨ الكلمة السرية ✨"
+      onkeydown="if(event.key==='Enter')checkPassword()">
+    </div>
+    <button class="lock-btn" onclick="checkPassword()"> افتحي قلبي </button>
+    <p class="lock-error" id="lockError"></p>
+    
+  </div>
+</div>
+
+<!-- ══════════════ MAIN SITE ══════════════ -->
+<div id="main-site">
+
+  <!-- NAV -->
+  <nav>
+    <button class="active-nav" onclick="showSection('page-letter',this)"><i class="fas fa-envelope"></i> رسالة أحمد</button>
+    <button onclick="showSection('page-countdown',this)"><i class="fas fa-clock"></i> عدّادنا</button>
+    <button onclick="showSection('page-memories',this)"><i class="fas fa-images"></i> ذكرياتنا</button>
+  </nav>
+
+  <!-- ══ PAGE: LETTER ══ -->
+  <div id="page-letter" class="page active">
+    <h2 class="section-title">رسالة أحمد لأميرته <i class="fas fa-envelope-open-text"></i></h2>
+
+    <div class="letter-wrap">
+      <div class="letter-header">
+        <div class="letter-from"><i class="fas fa-user"></i> أميرتي الحلوة 🌸</div>
+      </div>
+      <div class="letter-body">
+        <p>
+          أميرة.. مش عارف أبدأ منين، بس هحاول أقولك كل اللي في قلبي بكلمات.
+          من أول ما دخلتِ في حياتي، الدنيا اتلوّنت بألوان كنت ناسي إنها موجودة.
+        </p>
+        <p>
+          كل يوم بصحى وأنتِ أول حاجة بتيجي في بالي，
+          وكل ليلة بنام وأنا مبسوط إن ربنا وهبني  نعمة اسمها أميرة</span>.
+        </p>
+        <p>
+          بحبك مش بس لأنك حلوة، بحبك لأنك بتخليني أحسن نسخة من نفسي.
+          بحبك لأن ضحكتك بتكسر أي يوم وحش وبتخليه يستاهل كل حاجة.
+        </p>
+        <p>
+          عملت الموقع ده عشان أجمع كل ذكرياتنا في مكان واحد..
+          عشان مهما بعدت المسافات، يفضل في إيدينا حاجة تخلّينا نفتكر إننا كنا هنا
+          وإن كل لحظة معاكِ كانت <span class="highlight"><i class="fas fa-star"></i> أجمل لحظات حياتي</span>.
+        </p>
+        <p>
+          ربنا يخليكِ ليا دايماً، وأنا هكون معاكِ في كل خطوة. <i class="fas fa-heart" style="color:#e74c6f;"></i>
+        </p>
+      </div>
+      <div class="letter-sig"><i class="fas fa-pen-fancy"></i> بحبك أوي، أحمد <i class="fas fa-heart" style="color:#e74c6f;"></i></div>
+    </div>
+
+    <!-- REPLY -->
+    <div class="reply-section">
+      <h3><i class="fas fa-reply-all"></i> ردّي عليه يا أميرة <i class="fas fa-comment-dots"></i></h3>
+      <div class="reply-list" id="replyList"></div>
+      <textarea class="reply-textarea" id="replyInput"
+        placeholder="اكتبي ردّك هنا... "></textarea>
+      <button class="btn-primary" onclick="addReply()"><i class="fas fa-paper-plane"></i> أرسلي ردّك <i class="fas fa-heart"></i></button>
+    </div>
+  </div>
+
+  <!-- ══ PAGE: COUNTDOWN ══ -->
+  <div id="page-countdown" class="page">
+    <p class="countdown-hero"><i class="far fa-calendar-check"></i> from 6 november 2024 </p>
+    <p class="countdown-sub">بدأت أجمل قصة حب <i class="fas fa-infinity"></i></p>
+    <div class="countdown-grid">
+      <div class="count-box">
+        <div class="count-num" id="cd-days">0</div>
+        <div class="count-label"><i class="fas fa-sun"></i> يوم</div>
+      </div>
+      <div class="count-box">
+        <div class="count-num" id="cd-hours">0</div>
+        <div class="count-label"><i class="fas fa-clock"></i> ساعة</div>
+      </div>
+      <div class="count-box">
+        <div class="count-num" id="cd-mins">0</div>
+        <div class="count-label"><i class="fas fa-hourglass-half"></i> دقيقة</div>
+      </div>
+      <div class="count-box">
+        <div class="count-num" id="cd-secs">0</div>
+        <div class="count-label"><i class="fas fa-hourglass-end"></i> ثانية</div>
+      </div>
+    </div>
+    <p class="count-poem">
+      كل ثانية بتعدي وانتِ في قلبي <i class="fas fa-heart" style="color:#e74c6f;"></i><br>
+      وكل يوم بيزيد حبّي ليكِ أكتر وأكتر
+    </p>
+  </div>
+
+  <!-- ══ PAGE: MEMORIES ══ -->
+  <div id="page-memories" class="page">
+    <div class="memories-header">
+      <p class="section-eyebrow"><i class="fas fa-camera"></i> أجمل اللحظات</p>
+      <h2 class="section-title">ذكرياتنا <i class="fas fa-photo-video"></i></h2>
+    </div>
+
+    <div class="upload-zone" onclick="document.getElementById('photoUpload').click()">
+      <input type="file" id="photoUpload" accept="image/*" multiple
+             onchange="handlePhotos(this)">
+      <div class="upload-icon"><i class="fas fa-cloud-upload-alt"></i></div>
+      <p class="upload-text">
+        اضغطي هنا تضيفي صورة<br>
+        <span><i class="fas fa-plus-circle"></i> أضيفي ذكراياتنا <i class="fas fa-heart" style="color:#e74c6f;"></i></span>
+      </p>
+    </div>
+
+    <div class="photos-grid" id="photosGrid">
+      <div class="empty-memories" id="emptyMsg">
+        <i class="fas fa-image" style="font-size: 3rem; display: block; margin-bottom: 1rem; opacity: 0.5;"></i>
+        مفيش صور لسه.. ابدأ بأضافة ذكرياتكم الحلوة 🌸
+      </div>
+    </div>
+  </div>
+
+</div><!-- /main-site -->
+
+<!-- LIGHTBOX -->
+<div id="lightbox">
+  <button id="lightbox-close" onclick="closeLightbox()"><i class="fas fa-times"></i></button>
+  <img id="lightbox-img" src="" alt="">
+</div>
+
+<script src="main.js"></script>
+</body>
+</html>
